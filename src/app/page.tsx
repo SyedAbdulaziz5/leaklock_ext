@@ -9,9 +9,9 @@ const Playground = dynamic(
   () => import("@/components/sections/playground").then((m) => m.Playground),
   {
     loading: () => (
-      <section className="py-16 sm:py-24 lg:py-28" aria-hidden>
-        <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8">
-          <div className="bg-ink/90 h-[26rem] animate-pulse rounded-[14px] sm:h-[30rem]" />
+      <section className="band-ink section-pad" aria-hidden>
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
+          <div className="h-[26rem] animate-pulse rounded-md bg-ink-bg-raised sm:h-[30rem]" />
         </div>
       </section>
     ),

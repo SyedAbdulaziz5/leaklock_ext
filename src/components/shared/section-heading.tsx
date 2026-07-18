@@ -2,19 +2,23 @@ import { cn } from "@/lib/utils";
 
 export function SectionHeading({
   eyebrow,
+  eyebrowDot = "mint",
   title,
   description,
   align = "left",
   className,
-  light = false,
+  mode = "paper",
 }: {
   eyebrow?: string;
+  eyebrowDot?: "mint" | "amber";
   title: React.ReactNode;
   description?: string;
   align?: "center" | "left";
   className?: string;
-  light?: boolean;
+  mode?: "paper" | "ink";
 }) {
+  const ink = mode === "ink";
+
   return (
     <div
       className={cn(
@@ -26,17 +30,24 @@ export function SectionHeading({
       {eyebrow ? (
         <span
           className={cn(
-            "mb-3 font-mono text-[11px] font-medium tracking-[0.12em] uppercase",
-            light ? "text-emerald" : "text-brand",
+            "eyebrow mb-4 inline-flex items-center gap-2",
+            ink ? "text-ink-paper-soft" : "text-paper-ink-soft",
           )}
         >
+          <span
+            aria-hidden
+            className={cn(
+              "size-[6px] shrink-0 rounded-full",
+              eyebrowDot === "amber" ? "bg-signal-amber" : "bg-signal-mint",
+            )}
+          />
           {eyebrow}
         </span>
       ) : null}
       <h2
         className={cn(
-          "font-heading text-balance text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.032em] sm:text-[2.125rem]",
-          light ? "text-ink-foreground" : "text-foreground",
+          "font-display text-balance text-[2rem] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[2.5rem] sm:leading-[1.08]",
+          ink ? "text-ink-paper" : "text-paper-ink",
         )}
       >
         {title}
@@ -44,8 +55,8 @@ export function SectionHeading({
       {description ? (
         <p
           className={cn(
-            "mt-3.5 max-w-[30rem] text-pretty text-[15px] leading-[1.65]",
-            light ? "text-ink-muted" : "text-muted-foreground",
+            "mt-4 max-w-[30rem] text-pretty text-[1.0625rem] leading-[1.6]",
+            ink ? "text-ink-paper-soft" : "text-paper-ink-soft",
             align === "center" && "mx-auto",
           )}
         >

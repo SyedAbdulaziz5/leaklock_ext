@@ -1,13 +1,20 @@
 import type { Severity } from "@/lib/secrets-data";
 
 export const severityStyles: Record<Severity, string> = {
-  critical: "border-danger/18 bg-danger/[0.07] text-danger",
-  high: "border-warning/22 bg-warning/[0.09] text-warning",
-  medium: "border-emerald/22 bg-emerald/[0.09] text-emerald",
+  critical: "border-signal-amber/35 bg-signal-amber/10 text-signal-amber",
+  high: "border-signal-amber/25 bg-signal-amber/[0.06] text-signal-amber",
+  medium: "border-signal-mint/30 bg-signal-mint/10 text-signal-mint",
 };
 
 export const severityLabel: Record<Severity, string> = {
   critical: "Critical",
   high: "High",
   medium: "Medium",
+};
+
+/** true = filled square (critical), false = outline square (high/medium) */
+export const severityFilled: Record<Severity, boolean> = {
+  critical: true,
+  high: false,
+  medium: false,
 };

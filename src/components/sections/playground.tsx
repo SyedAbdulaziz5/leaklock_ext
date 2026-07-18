@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { BrowserFrame } from "@/components/shared/browser-frame";
+import { Reveal } from "@/components/shared/reveal";
 import { ScenarioCard } from "@/components/playground/scenario-card";
 import { PasteTarget } from "@/components/playground/paste-target";
 import { playgroundScenarios } from "@/lib/playground-data";
@@ -22,47 +23,42 @@ export function Playground() {
   }
 
   return (
-    <section id="playground" className="relative scroll-mt-[4.5rem] py-16 sm:py-24 lg:py-28">
+    <section id="playground" className="band-ink relative scroll-mt-14 section-pad">
       <Container>
-        <div className="surface-ink bg-ink-surface overflow-hidden rounded-[14px]">
-          <div className="border-b border-ink-border px-5 py-8 sm:px-9 sm:py-10">
-            <SectionHeading
-              light
-              eyebrow="Playground"
-              title={
-                <>
-                  Paste a fake secret.{" "}
-                  <span className="text-emerald">Watch it get caught.</span>
-                </>
-              }
-              description="Copy one below, then paste into the chat box. Detection runs in this tab — nothing leaves your browser."
-            />
+        <Reveal>
+          <SectionHeading
+            mode="ink"
+            eyebrowDot="amber"
+            eyebrow="01 — See it work"
+            title={
+              <>
+                Paste a fake secret.{" "}
+                <span className="text-signal-mint">Watch it get caught.</span>
+              </>
+            }
+            description="Copy one below, then paste into the chat box. Detection runs in this tab — nothing leaves your browser."
+          />
+        </Reveal>
+
+        <div className="mt-12 grid gap-0 overflow-hidden rounded-md border border-ink-line lg:mt-14 lg:grid-cols-[minmax(220px,280px)_1fr]">
+          <div className="flex flex-col gap-1.5 border-b border-ink-line bg-ink-bg-raised p-4 sm:p-6 lg:border-r lg:border-b-0">
+            <p className="eyebrow mb-1.5 text-[10px] text-ink-paper-soft">01 — Copy</p>
+            {playgroundScenarios.map((scenario, i) => (
+              <ScenarioCard
+                key={scenario.id}
+                scenario={scenario}
+                index={i}
+                copied={copiedId === scenario.id}
+                onCopy={() => handleCopy(scenario.id, scenario.snippet)}
+              />
+            ))}
           </div>
 
-          <div className="grid gap-0 lg:grid-cols-[minmax(210px,260px)_1fr]">
-            <div className="flex flex-col gap-1.5 border-b border-ink-border p-4 sm:p-6 lg:border-r lg:border-b-0">
-              <p className="mb-1.5 font-mono text-[10px] font-medium tracking-[0.12em] text-ink-muted uppercase">
-                01 — Copy
-              </p>
-              {playgroundScenarios.map((scenario, i) => (
-                <ScenarioCard
-                  key={scenario.id}
-                  scenario={scenario}
-                  index={i}
-                  copied={copiedId === scenario.id}
-                  onCopy={() => handleCopy(scenario.id, scenario.snippet)}
-                />
-              ))}
-            </div>
-
-            <div className="p-4 sm:p-6">
-              <p className="mb-2.5 font-mono text-[10px] font-medium tracking-[0.12em] text-ink-muted uppercase">
-                02 — Paste into Slack
-              </p>
-              <BrowserFrame url="app.slack.com" className="shadow-none">
-                <PasteTarget />
-              </BrowserFrame>
-            </div>
+          <div className="bg-ink-bg p-4 sm:p-6">
+            <p className="eyebrow mb-2.5 text-[10px] text-ink-paper-soft">02 — Paste into Slack</p>
+            <BrowserFrame url="app.slack.com">
+              <PasteTarget />
+            </BrowserFrame>
           </div>
         </div>
       </Container>
