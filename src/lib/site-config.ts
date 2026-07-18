@@ -16,10 +16,10 @@ export const installHref = siteConfig.chromeStore ?? siteConfig.github;
 export const installLabel = siteConfig.chromeStore ? "Add to Chrome" : "Get the extension";
 
 export const navLinks = [
+  { label: "How it works", href: "#how-it-works" },
   { label: "Playground", href: "#playground" },
   { label: "Privacy", href: "#privacy" },
   { label: "Architecture", href: "#architecture" },
-  { label: "Secrets", href: "#secrets" },
   { label: "FAQ", href: "#faq" },
   { label: "Policy", href: "/privacy" },
 ] as const;

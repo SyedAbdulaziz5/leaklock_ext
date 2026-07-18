@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
+import { HowItWorks } from "@/components/sections/how-it-works";
 import { Privacy } from "@/components/sections/privacy";
 import { Architecture } from "@/components/sections/architecture";
 
@@ -38,6 +39,7 @@ export default function Home() {
       <Navbar />
       <main id="main-content" className="flex-1">
         <Hero />
+        <HowItWorks />
         <Playground />
         <Privacy />
         <Architecture />
