@@ -12,9 +12,16 @@ export function Privacy() {
           <SectionHeading
             eyebrow="Privacy"
             title="Prove it from the manifest — not a policy page."
-            description="Every claim below is verifiable by reading nine lines of JSON. No host permissions. No outbound calls. Storage only."
+            description="Every claim below is verifiable by reading the manifest. No host permissions. No outbound calls. Only storage and activeTab."
           />
         </Reveal>
+
+        <p className="mt-4 font-mono text-[12px] text-paper-ink-soft">
+          Full legal policy:{" "}
+          <a href="/privacy" className="text-paper-ink underline underline-offset-2">
+            leaklock-ext.vercel.app/privacy
+          </a>
+        </p>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-12">
           <ul>

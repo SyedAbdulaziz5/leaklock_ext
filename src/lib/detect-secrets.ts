@@ -38,19 +38,19 @@ const DEMO_PATTERNS: DemoPattern[] = [
   {
     type: "GitHub Token",
     severity: "critical",
-    regex: /\b(gh[pousr]_[a-zA-Z0-9]{36,255})\b/g,
+    regex: /\b((?:gh[pousr]_[a-zA-Z0-9]{36,255})|(?:github_pat_[a-zA-Z0-9_]{20,255}))\b/g,
     placeholder: "[REDACTED_GITHUB_TOKEN]",
   },
   {
     type: "OpenAI API Key",
     severity: "critical",
-    regex: /\b(sk-(?:proj-|none-)[a-zA-Z0-9_-]{20,200})\b/g,
+    regex: /\b(sk-(?!ant-)(?:proj-|none-)?[a-zA-Z0-9_-]{20,200})\b/g,
     placeholder: "[REDACTED_OPENAI_KEY]",
   },
   {
     type: "Stripe Secret Key",
     severity: "critical",
-    regex: /\b(sk_live_[0-9a-zA-Z]{10,100})\b/g,
+    regex: /\b(sk_live_[0-9a-zA-Z]{24,100})\b/g,
     placeholder: "[REDACTED_STRIPE_KEY]",
   },
   {

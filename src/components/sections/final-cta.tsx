@@ -1,6 +1,6 @@
 import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/lib/site-config";
+import { installHref, installLabel, siteConfig } from "@/lib/site-config";
 
 export function FinalCta() {
   return (
@@ -9,8 +9,11 @@ export function FinalCta() {
         <div className="mx-auto max-w-lg text-center">
           <p className="font-mono text-[15px] leading-relaxed text-ink-paper">
             <span className="text-signal-mint">$</span> chrome://extensions →{" "}
-            <span className="text-ink-paper">Add to Chrome</span>
+            <span className="text-ink-paper">Load unpacked</span>
             <span className="cursor-blink inline-block h-[1em] w-[0.5em] translate-y-[0.14em] bg-signal-mint" />
+          </p>
+          <p className="mt-3 text-[14px] leading-[1.55] text-ink-paper-soft">
+            Clone the repo, open Chrome extensions, enable Developer mode, then load the extension folder.
           </p>
 
           <div className="mt-8 flex justify-center">
@@ -18,8 +21,8 @@ export function FinalCta() {
               variant="primary"
               size="lg"
               render={
-                <a href={siteConfig.chromeStore} target="_blank" rel="noreferrer">
-                  Add to Chrome
+                <a href={installHref} target="_blank" rel="noreferrer">
+                  {installLabel}
                 </a>
               }
             />

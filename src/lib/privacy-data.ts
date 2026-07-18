@@ -9,9 +9,9 @@ export interface PrivacyClaim {
 export const privacyClaims: PrivacyClaim[] = [
   {
     icon: Database,
-    title: 'Only the "storage" permission',
+    title: 'Only "storage" and "activeTab"',
     description:
-      "Used solely to save your whitelist and pattern toggles in chrome.storage.local. That's the entire permission surface.",
+      "storage persists your whitelist and pattern toggles in chrome.storage.local. activeTab is used only for the popup’s current-tab trust controls — not for reading page content.",
   },
   {
     icon: Globe,

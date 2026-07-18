@@ -14,28 +14,27 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 80,
-          background: "#f7f7f5",
+          background: "#E9EBE3",
           fontFamily: "ui-sans-serif, system-ui, sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <div
             style={{
-              width: 52,
-              height: 52,
-              borderRadius: 12,
-              background: "#0b0d12",
+              width: 56,
+              height: 56,
+              background: "#0D1210",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#f4f4f5",
-              fontSize: 22,
-              fontWeight: 700,
+              gap: 3,
             }}
           >
-            L
+            <div style={{ width: 14, height: 10, background: "#ECEFE8" }} />
+            <div style={{ width: 8, height: 10, background: "#34D399" }} />
+            <div style={{ width: 14, height: 10, background: "#ECEFE8" }} />
           </div>
-          <span style={{ fontSize: 34, fontWeight: 600, color: "#18181b" }}>LeakLock</span>
+          <span style={{ fontSize: 34, fontWeight: 600, color: "#14181A" }}>LeakLock</span>
         </div>
 
         <div
@@ -43,7 +42,7 @@ export default function OpengraphImage() {
             marginTop: 40,
             fontSize: 52,
             fontWeight: 600,
-            color: "#18181b",
+            color: "#14181A",
             lineHeight: 1.1,
             maxWidth: 900,
             letterSpacing: "-0.03em",
@@ -56,8 +55,10 @@ export default function OpengraphImage() {
           style={{
             marginTop: 28,
             fontSize: 20,
-            color: "#5b5ceb",
+            color: "#4A524C",
             fontFamily: "ui-monospace, monospace",
+            letterSpacing: "0.04em",
+            textTransform: "uppercase",
           }}
         >
           Local · Zero network · Open source

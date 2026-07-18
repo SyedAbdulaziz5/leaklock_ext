@@ -13,23 +13,14 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0b0d12",
-          borderRadius: 7,
+          background: "#0D1210",
         }}
       >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#f4f4f5"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          <path d="M9 12l2 2 4-4" />
-        </svg>
+        <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
+          <div style={{ width: 9, height: 6, background: "#ECEFE8" }} />
+          <div style={{ width: 5, height: 6, background: "#34D399" }} />
+          <div style={{ width: 9, height: 6, background: "#ECEFE8" }} />
+        </div>
       </div>
     ),
     size,

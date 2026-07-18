@@ -1,10 +1,10 @@
 # LeakLock — Landing Page
 
-The marketing site for [LeakLock](../README.md), a local-first Chrome extension
-that catches credentials before you paste them into ChatGPT, Slack, or GitHub.
+The marketing site for [LeakLock](https://github.com/SyedAbdulaziz5/leaklock_ext), a local-first Chrome extension that catches credentials before you paste them into ChatGPT, Slack, or GitHub.
 
-Built with Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4,
-shadcn/ui, and Framer Motion.
+**Live:** [https://leaklock-ext.vercel.app](https://leaklock-ext.vercel.app)
+
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, and Framer Motion.
 
 ## Getting started
 
@@ -37,14 +37,11 @@ extension's real pattern registry (`src/patterns.js` in the extension) so the
 demo on `#playground` can detect secrets — including ones you paste yourself —
 entirely in the browser tab, with no network call.
 
-## Before deploying
+## Config
 
-- `metadataBase` in `src/app/layout.tsx` and the URLs in `src/app/sitemap.ts` /
-  `src/app/robots.ts` use a placeholder domain (`https://leaklock.dev`) — update
-  them to the real domain.
-- `siteConfig.github` and `siteConfig.chromeStore` in `src/lib/site-config.ts`
-  are placeholder URLs — point them at the real repository and Chrome Web
-  Store listing once published.
+`src/lib/site-config.ts` holds the production URL, GitHub repo, and optional
+Chrome Web Store URL. Set `chromeStore` once the extension is published;
+until then install CTAs point at GitHub (“Get the extension” / load unpacked).
 
 ## Scripts
 

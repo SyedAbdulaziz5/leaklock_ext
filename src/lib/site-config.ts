@@ -3,11 +3,17 @@ export const siteConfig = {
   tagline: "Stop credential leaks before you paste them",
   description:
     "A local-first Chrome extension that catches secrets in your clipboard before they land in ChatGPT, Slack, or GitHub.",
-  github: "https://github.com/leaklock/leaklock",
-  chromeStore: "https://chrome.google.com/webstore/detail/leaklock",
+  url: "https://leaklock-ext.vercel.app",
+  github: "https://github.com/SyedAbdulaziz5/leaklock_ext",
+  /** Set once published; until then CTAs point at GitHub (load unpacked). */
+  chromeStore: null as string | null,
   version: "1.2.0",
   patternCount: 21,
 } as const;
+
+/** Primary install destination — Chrome Store when available, else GitHub. */
+export const installHref = siteConfig.chromeStore ?? siteConfig.github;
+export const installLabel = siteConfig.chromeStore ? "Add to Chrome" : "Get the extension";
 
 export const navLinks = [
   { label: "Playground", href: "#playground" },
@@ -15,4 +21,5 @@ export const navLinks = [
   { label: "Architecture", href: "#architecture" },
   { label: "Secrets", href: "#secrets" },
   { label: "FAQ", href: "#faq" },
+  { label: "Policy", href: "/privacy" },
 ] as const;

@@ -109,7 +109,7 @@ export function DetectionModal({
           tabIndex={interactive ? 0 : -1}
           onClick={onTrust}
         >
-          Trust Site
+          Trust Session
         </Button>
         <Button
           variant="primary"

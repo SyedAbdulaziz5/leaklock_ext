@@ -17,6 +17,7 @@ export function PasteTarget() {
   const [pending, setPending] = useState<PendingPaste | null>(null);
   const [safeToast, setSafeToast] = useState(false);
   const [trustToast, setTrustToast] = useState(false);
+  const [trusted, setTrusted] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const liveId = useId();
 
@@ -46,9 +47,14 @@ export function PasteTarget() {
 
   function handlePaste(e: React.ClipboardEvent<HTMLTextAreaElement>) {
     const text = e.clipboardData.getData("text");
-    const matches = detectSecrets(text);
     const selStart = e.currentTarget.selectionStart;
     const selEnd = e.currentTarget.selectionEnd;
+
+    if (trusted) {
+      return;
+    }
+
+    const matches = detectSecrets(text);
 
     if (matches.length === 0) {
       setSafeToast(true);
@@ -67,6 +73,7 @@ export function PasteTarget() {
     insertAt(resolved, selStart, selEnd);
     setPending(null);
     if (action === "trust") {
+      setTrusted(true);
       setTrustToast(true);
       window.setTimeout(() => setTrustToast(false), 2200);
     }
@@ -76,7 +83,9 @@ export function PasteTarget() {
     ? "No secrets — pasted normally."
     : trustToast
       ? "Trusted until you close the tab."
-      : "";
+      : trusted
+        ? "Site trusted — paste scanning paused."
+        : "";
 
   return (
     <div className="relative bg-ink-bg px-4 py-5 sm:px-6 sm:py-6">
@@ -88,7 +97,9 @@ export function PasteTarget() {
           <span className="font-medium tracking-[-0.01em] text-ink-paper/80">
             eng-secrets-test
           </span>
-          <span className="eyebrow ml-auto text-[10px] text-ink-paper-soft/60">demo</span>
+          <span className="eyebrow ml-auto text-[10px] text-ink-paper-soft/60">
+            {trusted ? "trusted" : "demo"}
+          </span>
         </div>
 
         <div className="overflow-hidden rounded-sm border border-ink-line bg-ink-bg-raised focus-within:border-signal-mint/40">
@@ -122,10 +133,10 @@ export function PasteTarget() {
               <ShieldCheck className="size-3.5 shrink-0" strokeWidth={2.25} />
               No secrets — pasted normally.
             </div>
-          ) : trustToast ? (
+          ) : trustToast || trusted ? (
             <div className="flex items-center gap-1.5 text-[12px] text-ink-paper-soft">
               <ShieldCheck className="size-3.5 shrink-0" strokeWidth={2.25} />
-              Trusted until you close the tab.
+              {trustToast ? "Trusted until you close the tab." : "Site trusted — paste scanning paused."}
             </div>
           ) : (
             <span />
@@ -133,7 +144,11 @@ export function PasteTarget() {
 
           <button
             type="button"
-            onClick={() => setValue("")}
+            onClick={() => {
+              setValue("");
+              setTrusted(false);
+              setPending(null);
+            }}
             className="shrink-0 rounded-sm px-1.5 py-0.5 text-[12px] text-ink-paper-soft transition-colors hover:bg-white/[0.04] hover:text-ink-paper"
           >
             Clear

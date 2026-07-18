@@ -5,7 +5,7 @@ import { BrowserFrame } from "@/components/shared/browser-frame";
 import { DetectionModal } from "@/components/shared/detection-modal";
 import { RedactedHeadline } from "@/components/shared/redacted-headline";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/lib/site-config";
+import { installHref, installLabel, siteConfig } from "@/lib/site-config";
 
 const HEADLINE_WORDS = ["Catches", "secrets", "before", "you", "paste", "them."];
 
@@ -34,8 +34,8 @@ export function Hero() {
                 variant="primary"
                 size="lg"
                 render={
-                  <a href={siteConfig.chromeStore} target="_blank" rel="noreferrer">
-                    Add to Chrome
+                  <a href={installHref} target="_blank" rel="noreferrer">
+                    {installLabel}
                     <ArrowRight className="size-3.5" />
                   </a>
                 }
@@ -54,7 +54,7 @@ export function Hero() {
 
             <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-paper-line pt-6 sm:mt-12">
               {[
-                { k: "Permissions", v: "storage only" },
+                { k: "Permissions", v: "storage · activeTab" },
                 { k: "Network", v: "zero requests" },
                 { k: "Patterns", v: `${siteConfig.patternCount} detectors` },
               ].map((item) => (

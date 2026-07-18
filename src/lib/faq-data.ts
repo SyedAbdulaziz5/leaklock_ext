@@ -2,7 +2,7 @@ export const faqs = [
   {
     question: "Does LeakLock send anything to a server?",
     answer:
-      "No. LeakLock requests zero host permissions and makes zero network requests. The manifest only declares the \"storage\" permission, used to persist your whitelist and settings in chrome.storage.local. You can verify this yourself — the source is on GitHub and the manifest is nine lines long.",
+      "No. LeakLock requests zero host permissions and makes zero network requests. The manifest declares only \"storage\" (whitelist + settings in chrome.storage.local) and \"activeTab\" (popup trust controls for the current tab). You can verify this yourself — the source is on GitHub.",
   },
   {
     question: "How does it detect secrets without reading everything I type?",

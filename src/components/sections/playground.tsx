@@ -11,14 +11,32 @@ import { playgroundScenarios } from "@/lib/playground-data";
 
 export function Playground() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copyError, setCopyError] = useState(false);
 
   async function handleCopy(id: string, snippet: string) {
+    setCopyError(false);
     try {
       await navigator.clipboard.writeText(snippet);
       setCopiedId(id);
       window.setTimeout(() => setCopiedId((current) => (current === id ? null : current)), 1400);
     } catch {
-      // clipboard denied
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = snippet;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (!ok) throw new Error("copy failed");
+        setCopiedId(id);
+        window.setTimeout(() => setCopiedId((current) => (current === id ? null : current)), 1400);
+      } catch {
+        setCopyError(true);
+        window.setTimeout(() => setCopyError(false), 2200);
+      }
     }
   }
 
@@ -52,6 +70,11 @@ export function Playground() {
                 onCopy={() => handleCopy(scenario.id, scenario.snippet)}
               />
             ))}
+            {copyError ? (
+              <p className="mt-2 font-mono text-[11px] text-signal-amber" role="status">
+                Clipboard blocked — select and copy manually.
+              </p>
+            ) : null}
           </div>
 
           <div className="bg-ink-bg p-4 sm:p-6">

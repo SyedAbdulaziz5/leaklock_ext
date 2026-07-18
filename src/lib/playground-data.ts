@@ -40,6 +40,6 @@ AWS_REGION=us-east-1`,
     id: "openai",
     label: "OpenAI Key",
     filename: ".env.local",
-    snippet: `OPENAI_API_KEY=sk-proj-XkA8pQ2mNvBz7HcT1LpRq0dWmS9uY6eKjF3xGh`,
+    snippet: `OPENAI_API_KEY=sk-proj-XkA8pQ2mNvBz7HcT1LpRq0dWmS9uY6eKjF3xGhN4pQaBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789AbCd`,
   },
 ];

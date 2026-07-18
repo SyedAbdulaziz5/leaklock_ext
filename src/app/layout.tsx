@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
-const siteUrl = "https://leaklock.dev";
+const siteUrl = siteConfig.url;
 const title = "LeakLock — Stop credential leaks before you paste them";
 const description =
   "LeakLock is an open-source, local-first Chrome extension that catches AWS keys, GitHub tokens, JWTs, and database URLs before you paste them into ChatGPT, Slack, or GitHub. Zero telemetry, zero network requests.";

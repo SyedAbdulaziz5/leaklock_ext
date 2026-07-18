@@ -7,7 +7,7 @@ import { GithubIcon } from "@/components/icons/github-icon";
 import { Logo } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
-import { navLinks, siteConfig } from "@/lib/site-config";
+import { installHref, installLabel, navLinks, siteConfig } from "@/lib/site-config";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -36,7 +36,7 @@ export function Navbar() {
           {navLinks.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={link.href.startsWith("#") ? `/${link.href}` : link.href}
               className="font-mono rounded-sm px-3 py-1.5 text-[0.8125rem] font-medium tracking-[0.04em] text-paper-ink-soft uppercase transition-colors duration-150 hover:text-paper-ink"
             >
               {link.label}
@@ -59,8 +59,8 @@ export function Navbar() {
             variant="primary"
             size="sm"
             render={
-              <a href={siteConfig.chromeStore} target="_blank" rel="noreferrer">
-                Add to Chrome
+              <a href={installHref} target="_blank" rel="noreferrer">
+                {installLabel}
               </a>
             }
           />
@@ -87,7 +87,7 @@ export function Navbar() {
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={link.href.startsWith("#") ? `/${link.href}` : link.href}
                 onClick={() => setOpen(false)}
                 className="font-mono rounded-sm px-3 py-2.5 text-[0.8125rem] font-medium tracking-[0.04em] text-paper-ink-soft uppercase transition-colors hover:text-paper-ink"
               >
@@ -111,8 +111,8 @@ export function Navbar() {
                 size="sm"
                 className="flex-1"
                 render={
-                  <a href={siteConfig.chromeStore} target="_blank" rel="noreferrer">
-                    Add to Chrome
+                  <a href={installHref} target="_blank" rel="noreferrer">
+                    {installLabel}
                   </a>
                 }
               />
