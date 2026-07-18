@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LeakLock — Landing Page
 
-## Getting Started
+The marketing site for [LeakLock](../README.md), a local-first Chrome extension
+that catches credentials before you paste them into ChatGPT, Slack, or GitHub.
 
-First, run the development server:
+Built with Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4,
+shadcn/ui, and Framer Motion.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/                   Routes, metadata, sitemap/robots, generated icon + OG image
+  components/
+    layout/              Navbar, Footer, Logo
+    sections/            One file per landing page section
+    playground/          Interactive "copy fake secret → paste → detect" demo
+    shared/               Reusable primitives (Container, SectionHeading, BrowserFrame, DetectionModal, CodePanel)
+    icons/                Small inline SVG icons not covered by lucide-react
+    ui/                   shadcn/ui primitives
+  lib/                    Static content (secrets, FAQ, comparison table, playground scenarios) + the client-side detection engine
+```
 
-## Learn More
+## The playground
 
-To learn more about Next.js, take a look at the following resources:
+`src/lib/detect-secrets.ts` re-implements a small, bounded subset of the
+extension's real pattern registry (`src/patterns.js` in the extension) so the
+demo on `#playground` can detect secrets — including ones you paste yourself —
+entirely in the browser tab, with no network call.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Before deploying
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `metadataBase` in `src/app/layout.tsx` and the URLs in `src/app/sitemap.ts` /
+  `src/app/robots.ts` use a placeholder domain (`https://leaklock.dev`) — update
+  them to the real domain.
+- `siteConfig.github` and `siteConfig.chromeStore` in `src/lib/site-config.ts`
+  are placeholder URLs — point them at the real repository and Chrome Web
+  Store listing once published.
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — start the dev server
+- `npm run build` — production build (also type-checks)
+- `npm run lint` — ESLint
