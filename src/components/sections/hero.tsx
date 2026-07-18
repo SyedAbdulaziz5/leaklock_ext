@@ -1,148 +1,161 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowRight, ShieldOff, Wifi, ListChecks } from "lucide-react";
+import { useReducedMotion, motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { GithubIcon } from "@/components/icons/github-icon";
 import { Container } from "@/components/shared/container";
 import { BrowserFrame } from "@/components/shared/browser-frame";
 import { DetectionModal } from "@/components/shared/detection-modal";
 import { Button } from "@/components/ui/button";
+import { easeOut, fadeUp } from "@/lib/motion";
 import { siteConfig } from "@/lib/site-config";
 
-const trustItems = [
-  { icon: Wifi, label: "Zero network requests" },
-  { icon: ShieldOff, label: "Zero telemetry" },
-  { icon: ListChecks, label: `${siteConfig.patternCount} built-in detectors` },
-];
-
 export function Hero() {
+  const reduce = useReducedMotion();
+  const enter = reduce ? { initial: false, animate: {} } : fadeUp;
+
   return (
-    <section className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
-      <div
-        aria-hidden="true"
-        className="bg-grid mask-fade-b pointer-events-none absolute inset-0 opacity-[0.35]"
-      />
-      <Container className="relative flex flex-col items-center text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/40 px-3 py-1 text-xs text-muted-foreground"
-        >
-          <span className="size-1.5 rounded-full bg-brand" />
-          Open source · MIT licensed
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: "easeOut", delay: 0.05 }}
-          className="mt-6 max-w-3xl text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl sm:leading-[1.1]"
-        >
-          Stop credential leaks before you paste them.
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: "easeOut", delay: 0.1 }}
-          className="mt-4 max-w-xl text-balance text-base text-muted-foreground sm:text-lg"
-        >
-          LeakLock catches AWS keys, GitHub tokens, and database URLs the
-          moment you paste them into ChatGPT, Slack, or GitHub — entirely on
-          your machine, with no server in the loop.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: "easeOut", delay: 0.15 }}
-          className="mt-8 flex flex-col items-center gap-3 sm:flex-row"
-        >
-          <Button
-            size="lg"
-            className="h-10 bg-brand px-5 text-sm text-brand-foreground hover:bg-brand/85"
-            render={
-              <a href={siteConfig.chromeStore} target="_blank" rel="noreferrer">
-                Add to Chrome — it&apos;s free
-                <ArrowRight className="size-4" />
-              </a>
-            }
-          />
-          <Button
-            variant="outline"
-            size="lg"
-            className="h-10 px-5 text-sm"
-            render={
-              <a href={siteConfig.github} target="_blank" rel="noreferrer">
-                <GithubIcon className="size-4" />
-                View source
-              </a>
-            }
-          />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.25 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
-        >
-          {trustItems.map((item) => (
-            <span
-              key={item.label}
-              className="flex items-center gap-1.5 text-xs text-muted-foreground"
+    <section className="relative overflow-hidden pt-16 pb-14 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20">
+      <Container className="relative">
+        <div className="grid items-end gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 xl:gap-16">
+          <div className="max-w-[32rem]">
+            <motion.p
+              {...enter}
+              transition={easeOut}
+              className="font-mono text-[11px] font-medium tracking-[0.12em] text-brand uppercase"
             >
-              <item.icon className="size-3.5" />
-              {item.label}
-            </span>
-          ))}
-        </motion.div>
+              Local · Open source · No servers
+            </motion.p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
-          className="relative mt-16 w-full max-w-4xl"
-        >
-          <BrowserFrame url="chat.openai.com" className="text-left">
-            <div className="relative bg-background/60 px-6 py-10 sm:px-10 sm:py-14">
-              <div className="mx-auto flex max-w-lg flex-col gap-4 opacity-50 blur-[1px] select-none">
-                <div className="max-w-[80%] rounded-2xl rounded-tl-sm bg-muted px-4 py-2.5 text-sm text-muted-foreground">
-                  Sure — paste your environment config and I&apos;ll help you
-                  debug the connection.
+            <motion.h1
+              {...enter}
+              transition={{ ...easeOut, delay: reduce ? 0 : 0.03 }}
+              className="font-heading mt-4 text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.038em] text-foreground sm:text-[3.25rem] lg:text-[3.5rem]"
+            >
+              LeakLock
+            </motion.h1>
+
+            <motion.p
+              {...enter}
+              transition={{ ...easeOut, delay: reduce ? 0 : 0.05 }}
+              className="mt-3.5 text-[1.125rem] font-medium leading-snug tracking-[-0.022em] text-foreground/70 sm:text-[1.3125rem]"
+            >
+              Catches secrets{" "}
+              <span className="text-brand">before</span> you paste them.
+            </motion.p>
+
+            <motion.p
+              {...enter}
+              transition={{ ...easeOut, delay: reduce ? 0 : 0.07 }}
+              className="mt-3.5 max-w-[26rem] text-[15px] leading-[1.65] text-muted-foreground"
+            >
+              AWS keys, GitHub tokens, JWTs, database URLs — blocked at paste-time
+              in ChatGPT, Slack, and GitHub. Runs entirely on your machine.
+            </motion.p>
+
+            <motion.div
+              {...enter}
+              transition={{ ...easeOut, delay: reduce ? 0 : 0.09 }}
+              className="mt-8 flex flex-wrap items-center gap-2.5"
+            >
+              <Button
+                size="lg"
+                className="btn-elevated h-10 bg-ink px-4 text-[13px] text-ink-foreground hover:bg-ink/90 sm:h-11 sm:px-5"
+                render={
+                  <a href={siteConfig.chromeStore} target="_blank" rel="noreferrer">
+                    Add to Chrome
+                    <ArrowRight className="size-3.5 opacity-80" />
+                  </a>
+                }
+              />
+              <Button
+                variant="outline"
+                size="lg"
+                className="h-10 px-4 text-[13px] sm:h-11 sm:px-5"
+                render={<a href="#playground">Try the playground</a>}
+              />
+              <Button
+                variant="ghost"
+                size="lg"
+                className="h-10 px-2.5 text-[13px] text-muted-foreground sm:h-11"
+                render={
+                  <a href={siteConfig.github} target="_blank" rel="noreferrer">
+                    <GithubIcon className="size-3.5" />
+                    Source
+                  </a>
+                }
+              />
+            </motion.div>
+
+            <motion.dl
+              {...enter}
+              transition={{ ...easeOut, delay: reduce ? 0 : 0.12 }}
+              className="mt-10 grid grid-cols-3 gap-3 border-t border-border/80 pt-6 sm:mt-11 sm:gap-5 sm:pt-7"
+            >
+              {[
+                { k: "Permissions", v: "storage only" },
+                { k: "Network", v: "zero requests" },
+                { k: "Patterns", v: `${siteConfig.patternCount} detectors` },
+              ].map((item) => (
+                <div key={item.k} className="min-w-0">
+                  <dt className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
+                    {item.k}
+                  </dt>
+                  <dd className="mt-1 truncate text-[13px] font-medium tracking-[-0.01em] text-foreground">
+                    {item.v}
+                  </dd>
                 </div>
-                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-brand/15 px-4 py-2.5 text-left font-mono text-xs text-foreground">
-                  DATABASE_URL=postgres://admin:••••••••@db.internal:5432/prod
-                  <br />
-                  AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+              ))}
+            </motion.dl>
+          </div>
+
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...easeOut, delay: reduce ? 0 : 0.08 }}
+            className="relative min-w-0"
+          >
+            <BrowserFrame url="chatgpt.com">
+              <div className="relative min-h-[280px] bg-ink-surface px-4 py-7 sm:min-h-[360px] sm:px-7 sm:py-9">
+                <div
+                  className="mx-auto flex max-w-sm flex-col gap-2 opacity-[0.32] select-none"
+                  aria-hidden
+                >
+                  <div className="max-w-[88%] rounded-2xl rounded-tl-md bg-ink-elevated px-3.5 py-2.5 text-[13px] leading-snug text-ink-muted">
+                    Paste your env and I&apos;ll debug the connection.
+                  </div>
+                  <div className="ml-auto max-w-[90%] rounded-2xl rounded-tr-md bg-brand/14 px-3.5 py-2.5 text-left font-mono text-[11px] leading-relaxed text-ink-foreground/90">
+                    AWS_ACCESS_KEY_ID=AKIA…
+                    <br />
+                    DATABASE_URL=postgres://…
+                  </div>
+                </div>
+
+                <div className="absolute inset-0 flex items-center justify-center bg-ink/55 px-3 sm:px-4">
+                  <DetectionModal
+                    types={[
+                      { label: "AWS Access Key", severity: "critical" },
+                      { label: "Database URL", severity: "critical" },
+                    ]}
+                    preview={
+                      <>
+                        DATABASE_URL=
+                        <mark className="rounded-[3px] bg-warning/18 px-0.5 font-medium text-[#92400e]">
+                          [REDACTED_DB_URL]
+                        </mark>
+                        {"\n"}
+                        AWS_ACCESS_KEY_ID=
+                        <mark className="rounded-[3px] bg-warning/18 px-0.5 font-medium text-[#92400e]">
+                          [REDACTED_AWS_KEY]
+                        </mark>
+                      </>
+                    }
+                  />
                 </div>
               </div>
-
-              <div className="absolute inset-0 flex items-center justify-center bg-background/40 px-4 backdrop-blur-[2px]">
-                <DetectionModal
-                  types={[
-                    { label: "AWS Access Key", severity: "critical" },
-                    { label: "Database URL", severity: "critical" },
-                  ]}
-                  preview={
-                    <>
-                      DATABASE_URL=
-                      <mark className="rounded-sm bg-amber-400/20 px-0.5 font-medium text-amber-300">
-                        [REDACTED_DB_URL]
-                      </mark>
-                      {"\n"}
-                      AWS_ACCESS_KEY_ID=
-                      <mark className="rounded-sm bg-amber-400/20 px-0.5 font-medium text-amber-300">
-                        [REDACTED_AWS_KEY]
-                      </mark>
-                    </>
-                  }
-                />
-              </div>
-            </div>
-          </BrowserFrame>
-        </motion.div>
+            </BrowserFrame>
+          </motion.div>
+        </div>
       </Container>
     </section>
   );

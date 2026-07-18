@@ -6,78 +6,91 @@ import { privacyClaims } from "@/lib/privacy-data";
 
 export function Privacy() {
   return (
-    <section id="privacy" className="border-t border-border/60 py-20 sm:py-28">
+    <section id="privacy" className="section-rule scroll-mt-[4.5rem] section-pad">
       <Container>
-        <SectionHeading
-          eyebrow="Privacy"
-          title="Nothing you paste ever leaves your browser"
-          description="Every claim below is verifiable by reading the manifest — not by trusting a privacy policy."
-        />
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.02fr] lg:items-start lg:gap-16">
+          <div>
+            <SectionHeading
+              eyebrow="Privacy"
+              title="Prove it from the manifest — not a policy page."
+              description="Every claim below is verifiable by reading nine lines of JSON. No host permissions. No outbound calls. Storage only."
+            />
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:items-start">
-          <div className="grid gap-4 sm:grid-cols-2">
-            {privacyClaims.map((claim) => (
-              <div
-                key={claim.title}
-                className="rounded-xl border border-border bg-card p-5"
-              >
-                <claim.icon className="size-5 text-brand" strokeWidth={2} />
-                <h3 className="mt-3 text-sm font-semibold text-foreground">
-                  {claim.title}
-                </h3>
-                <p className="mt-1.5 text-sm text-muted-foreground">
-                  {claim.description}
-                </p>
-              </div>
-            ))}
+            <ul className="surface mt-10 overflow-hidden rounded-[12px] sm:mt-12">
+              {privacyClaims.map((claim, i) => (
+                <li
+                  key={claim.title}
+                  className={[
+                    "flex gap-3.5 px-4 py-4 sm:gap-4 sm:px-5 sm:py-[1.125rem]",
+                    i !== privacyClaims.length - 1 ? "border-b border-border/70" : "",
+                  ].join(" ")}
+                >
+                  <claim.icon
+                    className="mt-0.5 size-[17px] shrink-0 text-brand"
+                    strokeWidth={1.75}
+                    aria-hidden
+                  />
+                  <div className="min-w-0">
+                    <h3 className="text-[14px] font-semibold tracking-[-0.015em] text-foreground sm:text-[15px]">
+                      {claim.title}
+                    </h3>
+                    <p className="mt-1 text-[13px] leading-[1.6] text-muted-foreground sm:leading-[1.65]">
+                      {claim.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <CodePanel
             title="manifest.json"
             badge={
-              <Badge variant="outline" className="border-brand/30 text-brand">
+              <Badge
+                variant="outline"
+                className="h-5 rounded-[5px] border-emerald/25 bg-emerald/10 px-1.5 font-mono text-[10px] text-emerald"
+              >
                 verified
               </Badge>
             }
           >
-            <span className="text-muted-foreground">{"{"}</span>
+            <span className="text-ink-muted">{"{"}</span>
             {"\n  "}
-            <span className="text-sky-400">&quot;manifest_version&quot;</span>
-            <span className="text-muted-foreground">: </span>
-            <span className="text-orange-300">3</span>
-            <span className="text-muted-foreground">,</span>
+            <span className="text-[#a5b4fc]">&quot;manifest_version&quot;</span>
+            <span className="text-ink-muted">: </span>
+            <span className="text-warning">3</span>
+            <span className="text-ink-muted">,</span>
             {"\n  "}
-            <span className="text-sky-400">&quot;permissions&quot;</span>
-            <span className="text-muted-foreground">: [</span>
-            <span className="text-brand">&quot;storage&quot;</span>
-            <span className="text-muted-foreground">, </span>
-            <span className="text-brand">&quot;activeTab&quot;</span>
-            <span className="text-muted-foreground">],</span>
-            {"\n"}
-            {"\n  "}
-            <span className="text-muted-foreground/60 italic">
-              {'// no "host_permissions" key — none requested'}
+            <span className="text-[#a5b4fc]">&quot;permissions&quot;</span>
+            <span className="text-ink-muted">: [</span>
+            <span className="text-emerald">&quot;storage&quot;</span>
+            <span className="text-ink-muted">, </span>
+            <span className="text-emerald">&quot;activeTab&quot;</span>
+            <span className="text-ink-muted">],</span>
+            {"\n\n  "}
+            <span className="text-ink-muted/60 italic">
+              {'// no "host_permissions" — none requested'}
             </span>
             {"\n  "}
-            <span className="text-sky-400">&quot;content_scripts&quot;</span>
-            <span className="text-muted-foreground">: [</span>
+            <span className="text-[#a5b4fc]">&quot;content_scripts&quot;</span>
+            <span className="text-ink-muted">: [</span>
             {"\n    "}
-            <span className="text-muted-foreground">{"{"}</span>
+            <span className="text-ink-muted">{"{"}</span>
             {"\n      "}
-            <span className="text-sky-400">&quot;matches&quot;</span>
-            <span className="text-muted-foreground">: [</span>
-            <span className="text-brand">&quot;&lt;all_urls&gt;&quot;</span>
-            <span className="text-muted-foreground">],</span>
+            <span className="text-[#a5b4fc]">&quot;matches&quot;</span>
+            <span className="text-ink-muted">: [</span>
+            <span className="text-emerald">&quot;&lt;all_urls&gt;&quot;</span>
+            <span className="text-ink-muted">],</span>
             {"\n      "}
-            <span className="text-sky-400">&quot;run_at&quot;</span>
-            <span className="text-muted-foreground">: </span>
-            <span className="text-brand">&quot;document_start&quot;</span>
+            <span className="text-[#a5b4fc]">&quot;run_at&quot;</span>
+            <span className="text-ink-muted">: </span>
+            <span className="text-emerald">&quot;document_start&quot;</span>
             {"\n    "}
-            <span className="text-muted-foreground">{"}"}</span>
+            <span className="text-ink-muted">{"}"}</span>
             {"\n  "}
-            <span className="text-muted-foreground">]</span>
+            <span className="text-ink-muted">]</span>
             {"\n"}
-            <span className="text-muted-foreground">{"}"}</span>
+            <span className="text-ink-muted">{"}"}</span>
           </CodePanel>
         </div>
       </Container>

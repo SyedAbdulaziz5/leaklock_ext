@@ -2,49 +2,48 @@ import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { cn } from "@/lib/utils";
 import { secretPatterns } from "@/lib/secrets-data";
-import { severityStyles } from "@/lib/severity";
 import { siteConfig } from "@/lib/site-config";
 
 export function SecretsGrid() {
   return (
-    <section id="secrets" className="border-t border-border/60 py-20 sm:py-28">
+    <section id="secrets" className="section-rule scroll-mt-[4.5rem] section-pad">
       <Container>
         <SectionHeading
           eyebrow="Coverage"
-          title={`${siteConfig.patternCount} secret types, out of the box`}
-          description="Every pattern below ships in the extension today. Community pull requests can add more — see the pattern registry on GitHub."
+          title={`${siteConfig.patternCount} secret types, shipped.`}
+          description="Same registry the extension uses. Community PRs welcome for new providers."
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {secretPatterns.map((pattern) => (
+        <div className="mt-12 columns-1 gap-2.5 sm:mt-14 sm:columns-2 sm:gap-3 lg:columns-3">
+          {secretPatterns.map((pattern, i) => (
             <div
               key={pattern.id}
-              className="flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3"
+              className={cn(
+                "mb-2.5 break-inside-avoid rounded-[9px] border border-border px-3.5 py-3 transition-[border-color] duration-150 sm:mb-3",
+                i % 7 === 0
+                  ? "surface"
+                  : i % 3 === 0
+                    ? "surface-quiet"
+                    : "border-border/80 bg-[color-mix(in_srgb,var(--card)_40%,var(--paper))]",
+              )}
             >
-              <span
-                className={cn(
-                  "size-2 shrink-0 rounded-full",
-                  pattern.severity === "critical" && "bg-danger",
-                  pattern.severity === "high" && "bg-amber-500",
-                  pattern.severity === "medium" && "bg-brand",
-                )}
-              />
-              <div className="min-w-0">
-                <p className="truncate text-sm font-medium text-foreground">
+              <div className="flex items-center gap-2">
+                <span
+                  className={cn(
+                    "size-[5px] shrink-0 rounded-full",
+                    pattern.severity === "critical" && "bg-danger",
+                    pattern.severity === "high" && "bg-warning",
+                    pattern.severity === "medium" && "bg-emerald",
+                  )}
+                  aria-hidden
+                />
+                <p className="truncate text-[13px] font-medium tracking-[-0.012em] text-foreground">
                   {pattern.name}
                 </p>
-                <p className="truncate text-xs text-muted-foreground">
-                  {pattern.category}
-                </p>
               </div>
-              <span
-                className={cn(
-                  "ml-auto shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide",
-                  severityStyles[pattern.severity],
-                )}
-              >
-                {pattern.severity}
-              </span>
+              <p className="mt-1 pl-[13px] font-mono text-[10.5px] text-muted-foreground">
+                {pattern.category} · {pattern.severity}
+              </p>
             </div>
           ))}
         </div>

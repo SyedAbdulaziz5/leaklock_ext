@@ -4,35 +4,48 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
-  align = "center",
+  align = "left",
   className,
+  light = false,
 }: {
   eyebrow?: string;
-  title: string;
+  title: React.ReactNode;
   description?: string;
   align?: "center" | "left";
   className?: string;
+  light?: boolean;
 }) {
   return (
     <div
       className={cn(
-        "flex flex-col gap-4",
-        align === "center" ? "items-center text-center" : "items-start text-left",
+        "flex max-w-[34rem] flex-col",
+        align === "center" ? "mx-auto items-center text-center" : "items-start text-left",
         className,
       )}
     >
       {eyebrow ? (
-        <span className="font-mono text-xs font-medium uppercase tracking-widest text-brand">
+        <span
+          className={cn(
+            "mb-3 font-mono text-[11px] font-medium tracking-[0.12em] uppercase",
+            light ? "text-emerald" : "text-brand",
+          )}
+        >
           {eyebrow}
         </span>
       ) : null}
-      <h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+      <h2
+        className={cn(
+          "font-heading text-balance text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.032em] sm:text-[2.125rem]",
+          light ? "text-ink-foreground" : "text-foreground",
+        )}
+      >
         {title}
       </h2>
       {description ? (
         <p
           className={cn(
-            "max-w-xl text-balance text-base text-muted-foreground",
+            "mt-3.5 max-w-[30rem] text-pretty text-[15px] leading-[1.65]",
+            light ? "text-ink-muted" : "text-muted-foreground",
             align === "center" && "mx-auto",
           )}
         >

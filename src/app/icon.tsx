@@ -13,16 +13,16 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#22c55e",
+          background: "#0b0d12",
           borderRadius: 7,
         }}
       >
         <svg
-          width="20"
-          height="20"
+          width="18"
+          height="18"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#052e13"
+          stroke="#f4f4f5"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"

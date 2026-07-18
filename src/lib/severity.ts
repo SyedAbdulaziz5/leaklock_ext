@@ -1,9 +1,9 @@
 import type { Severity } from "@/lib/secrets-data";
 
 export const severityStyles: Record<Severity, string> = {
-  critical: "border-danger/30 bg-danger/10 text-danger",
-  high: "border-amber-500/30 bg-amber-500/10 text-amber-500",
-  medium: "border-brand/30 bg-brand/10 text-brand",
+  critical: "border-danger/18 bg-danger/[0.07] text-danger",
+  high: "border-warning/22 bg-warning/[0.09] text-warning",
+  medium: "border-emerald/22 bg-emerald/[0.09] text-emerald",
 };
 
 export const severityLabel: Record<Severity, string> = {

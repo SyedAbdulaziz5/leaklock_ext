@@ -13,67 +13,54 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          padding: 96,
-          background: "#0a0a0a",
-          backgroundImage:
-            "linear-gradient(to right, #18181b 1px, transparent 1px), linear-gradient(to bottom, #18181b 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-          fontFamily: "sans-serif",
+          padding: 80,
+          background: "#f7f7f5",
+          fontFamily: "ui-sans-serif, system-ui, sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <div
             style={{
-              width: 56,
-              height: 56,
-              borderRadius: 14,
-              background: "#22c55e",
+              width: 52,
+              height: 52,
+              borderRadius: 12,
+              background: "#0b0d12",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
+              color: "#f4f4f5",
+              fontSize: 22,
+              fontWeight: 700,
             }}
           >
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#052e13"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              <path d="M9 12l2 2 4-4" />
-            </svg>
+            L
           </div>
-          <span style={{ fontSize: 40, fontWeight: 700, color: "#fafafa" }}>
-            LeakLock
-          </span>
+          <span style={{ fontSize: 34, fontWeight: 600, color: "#18181b" }}>LeakLock</span>
         </div>
 
         <div
           style={{
-            marginTop: 48,
-            fontSize: 58,
-            fontWeight: 700,
-            color: "#fafafa",
-            lineHeight: 1.15,
-            maxWidth: 980,
+            marginTop: 40,
+            fontSize: 52,
+            fontWeight: 600,
+            color: "#18181b",
+            lineHeight: 1.1,
+            maxWidth: 900,
+            letterSpacing: "-0.03em",
           }}
         >
-          Stop credential leaks before you paste them.
+          Catch secrets before you paste them.
         </div>
 
         <div
           style={{
             marginTop: 28,
-            fontSize: 26,
-            color: "#a1a1aa",
-            maxWidth: 880,
+            fontSize: 20,
+            color: "#5b5ceb",
+            fontFamily: "ui-monospace, monospace",
           }}
         >
-          Open source · Local-first · Zero network requests
+          Local · Zero network · Open source
         </div>
       </div>
     ),
